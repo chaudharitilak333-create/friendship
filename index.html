@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friendship?</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#ffdde1;
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+}
+
+.box{
+    text-align:center;
+}
+
+button{
+    padding:12px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#yes{
+    background:#4CAF50;
+    color:white;
+}
+
+#no{
+    background:#f44336;
+    color:white;
+    position:absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Will you be my friend? 😊</h1>
+
+    <button id="yes" onclick="yesClicked()">Yes ❤️</button>
+    <button id="no">No 😅</button>
+</div>
+
+<script>
+
+const nobutton = document.getElementById("no");
+
+function moveButton(){
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function yesClicked(){
+    document.body.innerHTML = `
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;font-size:40px;">
+        🎉 Yay! Best Friends Forever! 💖
+    </div>`;
+}
+
+moveButton();
+
+</script>
+
+</body>
+</html>
+
+<script>
+const noBtn = document.getElementById("no");
+
+function moveButton() {
+    const margin = 20;
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - margin;
+    const maxY = window.innerHeight - noBtn.offsetHeight - margin;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function fingerNearButton(e) {
+    const touch = e.touches[0];
+    if (!touch) return;
+
+    const rect = noBtn.getBoundingClientRect();
+
+    const dx = touch.clientX - (rect.left + rect.width / 2);
+    const dy = touch.clientY - (rect.top + rect.height / 2);
+
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    // Agar ungli 120px ke andar aa jaye to button bhaag jaye
+    if (distance < 120) {
+        moveButton();
+    }
+}
+
+// Desktop
+noBtn.addEventListener("mouseenter", moveButton);
+
+// Mobile
+document.addEventListener("touchmove", fingerNearButton, { passive: true });
+document.addEventListener("touchstart", fingerNearButton, { passive: true });
+
+moveButton();
+</script>
